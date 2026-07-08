@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Pamela ❤️</title>
+<meta name="description" content="A love letter, for Pamela Bukusa.">
+
+<!-- Google Fonts: cursive display + elegant body -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Marcellus&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ AMBIENT CANVAS LAYERS ============ -->
+<!-- Twinkling stars, drifting light -->
+<canvas id="stars-canvas" aria-hidden="true"></canvas>
+<!-- Falling rose petals + floating hearts + sparkles -->
+<div id="petal-layer" class="fx-layer" aria-hidden="true"></div>
+<div id="heart-layer" class="fx-layer" aria-hidden="true"></div>
+<div id="sparkle-layer" class="fx-layer" aria-hidden="true"></div>
+<!-- Confetti burst on load -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<!-- Fireworks, final section -->
+<canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ MUSIC PLAYER (floating glass panel) ============ -->
+<div id="music-player" class="glass music-player" aria-label="Music player">
+  <!--
+    ADD YOUR SONG HERE:
+    Place your legally-obtained MP3 at assets/music/song.mp3
+    Suggested song: "You Are the Reason" by Calum Scott
+    (Not included — please add your own licensed file.)
+  -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="assets/music/song.mp3" type="audio/mpeg">
+  </audio>
+  <button id="play-toggle" class="player-btn" aria-label="Play music">
+    <svg id="icon-play" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <svg id="icon-pause" viewBox="0 0 24 24" width="18" height="18" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+  </button>
+  <div class="player-info">
+    <div class="song-title">You Are the Reason</div>
+    <div class="song-artist">Calum Scott</div>
+    <div class="progress-track" id="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+  <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="0.6" aria-label="Volume">
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="section hero">
+  <div class="hero-content">
+    <div class="hero-portrait fade-in-up">
+      <img src="assets/images/photo1.jpg" alt="Pamela Bukusa">
+    </div>
+    <div class="hero-heart">❤️</div>
+    <h1 class="hero-title fade-in-up">
+      Happy Birthday,<br><span class="script-name">My Beautiful Pamela</span>
+    </h1>
+    <div class="hero-heart">❤️</div>
+
+    <p class="hero-body fade-in-up delay-1">
+      Today the world celebrates the day the most beautiful soul came into this world.<br><br>
+      Thank you for bringing joy, peace, happiness, laughter, and unconditional love into my life.<br><br>
+      Every single day with you is my favorite day.<br><br>
+      You are my answered prayer, my best friend, my safe place, and the greatest blessing God has ever given me.<br><br>
+      Happy Birthday, my love.
+    </p>
+
+    <button id="open-heart-btn" class="glow-btn fade-in-up delay-2">
+      <span>❤️ Open My Heart ❤️</span>
+    </button>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">↓</div>
+</section>
+
+<!-- ============ LOVE LETTER (revealed on button click) ============ -->
+<section id="letter" class="section letter-section hidden-section">
+  <div class="glass letter-card">
+    <h2 class="section-title">A Letter, Just For You</h2>
+    <div id="letter-text" class="letter-text"></div>
+  </div>
+</section>
+
+<!-- ============ RELATIONSHIP COUNTER ============ -->
+<section id="counter" class="section counter-section">
+  <h2 class="section-title reveal">Every Second With You Is Priceless</h2>
+  <!--
+    EDIT ME: set the date you got together (YYYY-MM-DDTHH:MM:SS)
+  -->
+  <div id="anniversary-data" data-start="2023-02-14T00:00:00"></div>
+  <div class="counter-grid reveal">
+    <div class="counter-box"><span id="count-years">0</span><label>Years</label></div>
+    <div class="counter-box"><span id="count-months">0</span><label>Months</label></div>
+    <div class="counter-box"><span id="count-days">0</span><label>Days</label></div>
+    <div class="counter-box"><span id="count-hours">0</span><label>Hours</label></div>
+    <div class="counter-box"><span id="count-minutes">0</span><label>Minutes</label></div>
+    <div class="counter-box"><span id="count-seconds">0</span><label>Seconds</label></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" class="section gallery-section">
+  <h2 class="section-title reveal">Our Favorite Moments</h2>
+  <div class="gallery-grid">
+    <!-- REPLACE each remaining placeholder src below with your real photos -->
+    <figure class="gallery-card reveal"><img src="assets/images/photo1.jpg" alt="Pamela" loading="lazy"><figcaption>My favorite girl</figcaption></figure>
+    <figure class="gallery-card reveal"><img src="https://placehold.co/500x600/e6b7e0/5a2a5e?text=Our+Photo+2" alt="Placeholder photo 2" loading="lazy"><figcaption>Our first date</figcaption></figure>
+    <figure class="gallery-card reveal"><img src="https://placehold.co/500x600/f0d2a8/7a4a1e?text=Our+Photo+3" alt="Placeholder photo 3" loading="lazy"><figcaption>That perfect afternoon</figcaption></figure>
+    <figure class="gallery-card reveal"><img src="https://placehold.co/500x600/f6c8d8/6b2f4a?text=Our+Photo+4" alt="Placeholder photo 4" loading="lazy"><figcaption>Laughing until we cried</figcaption></figure>
+    <figure class="gallery-card reveal"><img src="https://placehold.co/500x600/e6b7e0/5a2a5e?text=Our+Photo+5" alt="Placeholder photo 5" loading="lazy"><figcaption>Just us, being us</figcaption></figure>
+    <figure class="gallery-card reveal"><img src="https://placehold.co/500x600/f0d2a8/7a4a1e?text=Our+Photo+6" alt="Placeholder photo 6" loading="lazy"><figcaption>My favorite view</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ LOVE REASONS ============ -->
+<section id="reasons" class="section reasons-section">
+  <h2 class="section-title reveal">Reasons I Love You</h2>
+  <div class="reasons-grid">
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Beautiful Smile</h3><p>It lights up every room, and my whole world along with it.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Kindness</h3><p>The gentle way you treat everyone around you never stops amazing me.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Beautiful Heart</h3><p>Warm, generous, and endlessly good — it's the heart of my best friend.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Laughter</h3><p>My favorite sound in the entire world, no contest.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Strength</h3><p>I've watched you carry so much with so much grace. You inspire me daily.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Intelligence</h3><p>The way your mind works fascinates me — sharp, curious, always growing.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Your Caring Nature</h3><p>You take care of everyone you love without ever being asked to.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>The Way You Make Me Feel Safe</h3><p>With you, I can be completely myself. That's a rare and precious gift.</p></div>
+    <div class="reason-card reveal"><span class="reason-icon">❤️</span><h3>Everything About You</h3><p>Simply put — all of you. Every single part.</p></div>
+  </div>
+</section>
+
+<!-- ============ MEMORIES TIMELINE ============ -->
+<section id="timeline" class="section timeline-section">
+  <h2 class="section-title reveal">Our Story So Far</h2>
+  <div class="timeline">
+    <!-- EDIT ME: replace with your real milestones and dates -->
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>The Day We Met</h3><p>The moment my life quietly changed direction, forever.</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>Our First Conversation</h3><p>I remember not wanting it to end.</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>Our First Date</h3><p>Nervous hands, easy laughter, and a feeling I couldn't shake.</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>Our Funniest Memory</h3><p>The one we still can't tell without laughing all over again.</p></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>My Favorite Moment With You</h3><p>A quiet, ordinary moment that somehow became my favorite of all.</p></div>
+    </div>
+    <div class="timeline-item reveal today">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content"><h3>Today — Your Birthday</h3><p>And here we are, celebrating the best thing that ever happened to me.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIRTHDAY WISHES ============ -->
+<section id="wishes" class="section wishes-section">
+  <h2 class="section-title reveal">Birthday Wishes For You</h2>
+  <div class="wishes-grid">
+    <div class="wish-card reveal">May this new year of your life be as radiant, warm, and beautiful as you are.</div>
+    <div class="wish-card reveal">May every dream you're chasing find its way into your open hands.</div>
+    <div class="wish-card reveal">May you always know how deeply, completely loved you are — today and always.</div>
+    <div class="wish-card reveal">May this year bring you more laughter than tears, and more peace than worry.</div>
+    <div class="wish-card reveal">May you never doubt your beauty, your strength, or how much you matter to me.</div>
+    <div class="wish-card reveal">Here's to another year of us — and to loving you louder than the year before.</div>
+  </div>
+</section>
+
+<!-- ============ FINAL SURPRISE ============ -->
+<section id="finale" class="section finale-section">
+  <div class="finale-content">
+    <p class="finale-name">Pamela Bukusa,</p>
+    <p class="finale-line">You are my greatest blessing.</p>
+    <p class="finale-line">My favorite person.</p>
+    <p class="finale-line">My best friend.</p>
+    <p class="finale-line">My answered prayer.</p>
+    <p class="finale-line">My forever.</p>
+    <p class="finale-line spacer">Thank you for loving me.</p>
+    <p class="finale-line">Thank you for believing in me.</p>
+    <p class="finale-line">Thank you for being you.</p>
+    <p class="finale-line spacer">I promise to keep choosing you every single day.</p>
+    <p class="finale-big">Happy Birthday, My Queen.</p>
+    <p class="finale-line">I love you more than words can ever express.</p>
+    <p class="finale-signoff">❤️ Forever Yours ❤️</p>
+    <button id="celebrate-btn" class="glow-btn">🎆 Celebrate With Me 🎆</button>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <p>Made with endless love ❤️</p>
+  <p>For Pamela Bukusa</p>
+  <p>Happy Birthday 🎂</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
